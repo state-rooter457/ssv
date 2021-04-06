@@ -17,7 +17,7 @@ type ChangeRoundAndDecide struct {
 }
 
 func (test *ChangeRoundAndDecide) Name() string {
-	return "pre-prepare -> change round -> prepare -> decide"
+	return "pre-prepare -> change round -> pre-prepare -> prepare -> decide"
 }
 
 func (test *ChangeRoundAndDecide) Prepare(t *testing.T) {
@@ -47,6 +47,8 @@ func (test *ChangeRoundAndDecide) MessagesSequence(t *testing.T) []*proto.Signed
 		spectesting.ChangeRoundMsg(t, spectesting.TestSKs()[2], test.lambda, test.prevLambda, 2, 3),
 		spectesting.ChangeRoundMsg(t, spectesting.TestSKs()[3], test.lambda, test.prevLambda, 2, 4),
 
+		spectesting.PrePrepareMsg(t, spectesting.TestSKs()[0], test.lambda, test.prevLambda, test.inputValue, 2, 1),
+
 		spectesting.PrepareMsg(t, spectesting.TestSKs()[0], test.lambda, test.prevLambda, test.inputValue, 2, 1),
 		spectesting.PrepareMsg(t, spectesting.TestSKs()[1], test.lambda, test.prevLambda, test.inputValue, 2, 2),
 		spectesting.PrepareMsg(t, spectesting.TestSKs()[2], test.lambda, test.prevLambda, test.inputValue, 2, 3),
@@ -70,6 +72,11 @@ func (test *ChangeRoundAndDecide) Run(t *testing.T) {
 	require.True(t, test.instance.ProcessMessage())
 	require.True(t, test.instance.ProcessMessage())
 	justified, err := test.instance.JustifyRoundChange(2)
+	require.NoError(t, err)
+	require.True(t, justified)
+
+	// check pre-prepare justification
+	justified, err = test.instance.JustifyPrePrepare(2)
 	require.NoError(t, err)
 	require.True(t, justified)
 
