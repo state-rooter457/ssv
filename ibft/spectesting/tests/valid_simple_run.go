@@ -9,6 +9,7 @@ import (
 	"testing"
 )
 
+// PrepareAtDifferentRound is a simple happy flow of iBFT
 type ValidSimpleRun struct {
 	instance   *ibft.Instance
 	inputValue []byte
