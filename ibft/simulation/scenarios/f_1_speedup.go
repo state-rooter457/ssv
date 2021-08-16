@@ -17,7 +17,7 @@ type f1Speedup struct {
 	valueCheck valcheck.ValueCheck
 }
 
-// NewF1Speedup returns initialized f1Speedup scenario
+// NewF1Speedup returns initialized changeRoundSpeedup scenario
 func NewF1Speedup(logger *zap.Logger, valueCheck valcheck.ValueCheck) IScenario {
 	return &f1Speedup{
 		logger:     logger,
