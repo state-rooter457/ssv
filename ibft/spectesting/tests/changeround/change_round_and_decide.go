@@ -73,9 +73,8 @@ func (test *ChangeToRound2AndDecide) Run(t *testing.T) {
 	spectesting.RequireReturnedTrueNoError(t, test.instance.ProcessMessage)
 	spectesting.RequireReturnedTrueNoError(t, test.instance.ProcessMessage)
 	spectesting.RequireReturnedTrueNoError(t, test.instance.ProcessMessage)
-	justified, err := test.instance.JustifyRoundChange(2)
+	err := test.instance.JustifyRoundChange(2)
 	require.NoError(t, err)
-	require.True(t, justified)
 
 	// check pre-prepare justification
 	err = test.instance.JustifyPrePrepare(2, nil)
