@@ -48,17 +48,7 @@ if [[ -z ${9} ]]; then
 fi
 
 if [[ -z ${10} ]]; then
-  echo "Please provide nodes cpu limit"
-  exit 1
-fi
-
-if [[ -z ${11} ]]; then
   echo "Please provide exporter mem limit"
-  exit 1
-fi
-
-if [[ -z ${12} ]]; then
-  echo "Please provide nodes mem limit"
   exit 1
 fi
 
@@ -71,9 +61,7 @@ K8S_CONTEXT=$6
 DOMAIN_SUFFIX=$7
 K8S_API_VERSION=$8
 EXPORTER_CPU_LIMIT=$9
-NODES_CPU_LIMIT=${10}
-EXPORTER_MEM_LIMIT=${11}
-NODES_MEM_LIMIT=${12}
+EXPORTER_MEM_LIMIT=${10}
 
 
 echo $DOCKERREPO
@@ -85,9 +73,7 @@ echo $K8S_CONTEXT
 echo $DOMAIN_SUFFIX
 echo $K8S_API_VERSION
 echo $EXPORTER_CPU_LIMIT
-echo $NODES_CPU_LIMIT
 echo $EXPORTER_MEM_LIMIT
-echo $NODES_MEM_LIMIT
 
 # create namespace if not exists
 if ! kubectl --context=$K8S_CONTEXT get ns | grep -q $NAMESPACE; then
@@ -117,9 +103,7 @@ if [[ -d .k8/yamls/ ]]; then
           -e "s|REPLACE_DOMAIN_SUFFIX|${DOMAIN_SUFFIX}|g" \
           -e "s|REPLACE_API_VERSION|${K8S_API_VERSION}|g" \
           -e "s|REPLACE_EXPORTER_CPU_LIMIT|${EXPORTER_CPU_LIMIT}|g" \
-          -e "s|REPLACE_NODES_CPU_LIMIT|${EXPORTER_CPU_LIMIT}|g" \
-          -e "s|REPLACE_EXPORTER_MEM_LIMIT|${NODES_MEM_LIMIT}|g" \
-          -e "s|REPLACE_NODES_MEM_LIMIT|${NODES_MEM_LIMIT}|g" \	  
+          -e "s|REPLACE_EXPORTER_MEM_LIMIT|${EXPORTER_MEM_LIMIT}|g" \
 	  -e "s|REPLACE_IMAGETAG|${IMAGETAG}|g" ".k8/yamls/${file}" || exit 1
   done
 fi
@@ -151,4 +135,3 @@ fi
 
 #deploy
 kubectl --context=$K8S_CONTEXT apply -f .k8/yamls/ssv-exporter.yml || exit 1
-kubectl --context=$K8S_CONTEXT apply -f .k8/yamls/ssv-node-paul-lh-deployment.yml || exit 1
