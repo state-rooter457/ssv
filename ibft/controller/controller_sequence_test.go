@@ -4,9 +4,9 @@ import (
 	"fmt"
 	forksv0 "github.com/bloxapp/ssv/ibft/controller/forks/v0"
 	validatorstorage "github.com/bloxapp/ssv/protocol/v1/keymanager"
+	instance2 "github.com/bloxapp/ssv/protocol/v1/qbft/instance"
 	"testing"
 
-	"github.com/bloxapp/ssv/ibft"
 	instance "github.com/bloxapp/ssv/ibft/instance"
 	"github.com/bloxapp/ssv/ibft/proto"
 	"github.com/bloxapp/ssv/storage"
@@ -34,17 +34,17 @@ func TestCanStartNewInstance(t *testing.T) {
 
 	tests := []struct {
 		name            string
-		opts            ibft.ControllerStartInstanceOptions
+		opts            instance2.ControllerStartInstanceOptions
 		share           *validatorstorage.Share
 		storage         collections.Iibft
 		initFinished    bool
 		initSynced      bool
-		currentInstance ibft.Instance
+		currentInstance instance2.Instance
 		expectedError   string
 	}{
 		{
 			"valid next instance start",
-			ibft.ControllerStartInstanceOptions{
+			instance2.ControllerStartInstanceOptions{
 				SeqNumber: 11,
 			},
 			&validatorstorage.Share{
@@ -60,7 +60,7 @@ func TestCanStartNewInstance(t *testing.T) {
 		},
 		{
 			"valid first instance",
-			ibft.ControllerStartInstanceOptions{
+			instance2.ControllerStartInstanceOptions{
 				SeqNumber: 0,
 			},
 			&validatorstorage.Share{
@@ -76,7 +76,7 @@ func TestCanStartNewInstance(t *testing.T) {
 		},
 		{
 			"didn't finish initialization",
-			ibft.ControllerStartInstanceOptions{},
+			instance2.ControllerStartInstanceOptions{},
 			&validatorstorage.Share{
 				NodeID:    1,
 				PublicKey: validatorPK(sks),
@@ -90,7 +90,7 @@ func TestCanStartNewInstance(t *testing.T) {
 		},
 		{
 			"didn't finish sync",
-			ibft.ControllerStartInstanceOptions{},
+			instance2.ControllerStartInstanceOptions{},
 			&validatorstorage.Share{
 				NodeID:    1,
 				PublicKey: validatorPK(sks),
@@ -104,7 +104,7 @@ func TestCanStartNewInstance(t *testing.T) {
 		},
 		{
 			"sequence skips",
-			ibft.ControllerStartInstanceOptions{
+			instance2.ControllerStartInstanceOptions{
 				SeqNumber: 12,
 			},
 			&validatorstorage.Share{
@@ -120,7 +120,7 @@ func TestCanStartNewInstance(t *testing.T) {
 		},
 		{
 			"past instance",
-			ibft.ControllerStartInstanceOptions{
+			instance2.ControllerStartInstanceOptions{
 				SeqNumber: 10,
 			},
 			&validatorstorage.Share{
@@ -136,7 +136,7 @@ func TestCanStartNewInstance(t *testing.T) {
 		},
 		{
 			"didn't finish current instance",
-			ibft.ControllerStartInstanceOptions{
+			instance2.ControllerStartInstanceOptions{
 				SeqNumber: 11,
 			},
 			&validatorstorage.Share{

@@ -5,10 +5,11 @@ import (
 	forksprotocol "github.com/bloxapp/ssv/protocol/forks"
 	beacon2 "github.com/bloxapp/ssv/protocol/v1/blockchain/beacon"
 	"github.com/bloxapp/ssv/protocol/v1/keymanager"
+	"github.com/bloxapp/ssv/protocol/v1/qbft/controller"
+	"github.com/bloxapp/ssv/protocol/v1/qbft/instance"
 	"sync"
 	"time"
 
-	"github.com/bloxapp/ssv/ibft"
 	contollerforks "github.com/bloxapp/ssv/ibft/controller/forks"
 	"github.com/bloxapp/ssv/utils/threadsafe"
 	"github.com/pkg/errors"
@@ -27,7 +28,7 @@ var ErrAlreadyRunning = errors.New("already running")
 
 // Controller implements Controller interface
 type Controller struct {
-	currentInstance ibft.Instance
+	currentInstance instance.Instance
 	logger          *zap.Logger
 	ibftStorage     collections.Iibft
 	network         network.P2PNetwork
@@ -62,7 +63,7 @@ func New(
 	version forksprotocol.ForkVersion,
 	signer beacon.Signer,
 	syncRateLimit time.Duration,
-) ibft.Controller {
+) controller.IController {
 	logger = logger.With(zap.String("role", role.String()))
 	fork := forksfactory.NewFork(version)
 	ret := &Controller{
@@ -127,7 +128,7 @@ func (i *Controller) initialized() bool {
 }
 
 // StartInstance - starts an ibft instance or returns error
-func (i *Controller) StartInstance(opts ibft.ControllerStartInstanceOptions) (res *ibft.InstanceResult, err error) {
+func (i *Controller) StartInstance(opts instance.ControllerStartInstanceOptions) (res *instance.InstanceResult, err error) {
 	instanceOpts, err := i.instanceOptionsFromStartOptions(opts)
 	if err != nil {
 		return nil, errors.WithMessage(err, "can't generate instance options")
