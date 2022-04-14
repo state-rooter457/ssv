@@ -146,7 +146,6 @@ func (i *ibftStorage) GetCurrentInstance(identifier message.Identifier) (*qbft.S
 }
 
 // SaveLastChangeRoundMsg updates last change round message
-// TODO
 func (i *ibftStorage) SaveLastChangeRoundMsg(identifier message.Identifier, msg *message.SignedMessage) error {
 	value, err := json.Marshal(msg)
 	if err != nil {
@@ -156,7 +155,6 @@ func (i *ibftStorage) SaveLastChangeRoundMsg(identifier message.Identifier, msg 
 }
 
 // GetLastChangeRoundMsg returns last known change round message
-// TODO
 func (i *ibftStorage) GetLastChangeRoundMsg(identifier message.Identifier) (*message.SignedMessage, error) {
 	val, found, err := i.get(lastChangeRoundKey, identifier)
 	if !found {
