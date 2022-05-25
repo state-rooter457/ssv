@@ -9,7 +9,6 @@ import (
 	forksprotocol "github.com/bloxapp/ssv/protocol/forks"
 	"github.com/bloxapp/ssv/protocol/v1/blockchain/beacon"
 	"github.com/bloxapp/ssv/protocol/v1/message"
-	ibftinstance "github.com/bloxapp/ssv/protocol/v1/qbft/instance"
 	qbftstorage "github.com/bloxapp/ssv/protocol/v1/qbft/storage"
 	"github.com/bloxapp/ssv/protocol/v1/testing"
 	"github.com/bloxapp/ssv/protocol/v1/validator"
@@ -245,7 +244,7 @@ func (f *onForkV1) startInstances(from, to message.Height) error {
 		for i := uint64(1); i < uint64(f.NumOfOperators()); i++ {
 			wg.Add(1)
 			go func(node validator.IValidator, index uint64, seqNumber message.Height) {
-				if err := f.startNode(node, seqNumber); err != nil {
+				if err := startNode(node, seqNumber, []byte("value"), f.logger); err != nil {
 					f.logger.Error("could not start node", zap.Uint64("node", index-1), zap.Error(err))
 				}
 				wg.Done()
@@ -254,27 +253,5 @@ func (f *onForkV1) startInstances(from, to message.Height) error {
 		wg.Wait()
 		h++
 	}
-	return nil
-}
-
-func (f *onForkV1) startNode(val validator.IValidator, h message.Height) error {
-	ibftControllers := val.(*validator.Validator).Ibfts()
-
-	for _, ibftc := range ibftControllers {
-		res, err := ibftc.StartInstance(ibftinstance.ControllerStartInstanceOptions{
-			Logger:    f.logger,
-			SeqNumber: h,
-			Value:     []byte("value"),
-		})
-
-		if err != nil {
-			return err
-		} else if !res.Decided {
-			return errors.New("instance could not decide")
-		} else {
-			f.logger.Info("decided with value", zap.String("decided value", string(res.Msg.Message.Data)))
-		}
-	}
-
 	return nil
 }
