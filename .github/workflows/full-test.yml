@@ -1,12 +1,11 @@
-name: full-test
+name: All tests
 
 on:
   push:
-    branches: 
-      - '**' 
-  pull_request:
-    branches: 
-      - '**'        
+    branches:
+      - 'main'
+      - 'stage'
+#      - 'spec-align-qbft'
 
   workflow_dispatch:
 
@@ -22,6 +21,3 @@ jobs:
 
       - name: Full-test
         run: make full-test
-
-      - name: Spec-test
-        run: make spec-test
