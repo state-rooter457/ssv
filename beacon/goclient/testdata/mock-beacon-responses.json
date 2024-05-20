@@ -144,6 +144,15 @@
             }
         ]
     },
+    "/eth/v1/node/syncing": {
+        "data": {
+            "head_slot": "4239945",
+            "sync_distance": "1",
+            "is_syncing": false,
+            "is_optimistic": false,
+            "el_offline": false
+        }
+    },
     "/eth/v1/node/version": {
         "data": {
             "version": "Lighthouse/v4.5.0-441fc16/x86_64-linux"
