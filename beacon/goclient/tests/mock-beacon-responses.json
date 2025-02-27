@@ -1,4 +1,13 @@
 {
+    "/eth/v1/events":{
+        "slot": "4239945",
+        "block": "0x7fa81382f2eeeb45f7db5610e92df50b24fee8b471e57400671eca30103fe3d6",
+        "state": "0xad9f165315cb26c7577544a1fbb02cd7cb9146bf74074b4e890f4997aad7accf",
+        "current_duty_dependent_root": "0x76942dc53e0281a2dbf49772e543094c3ecd4b61d6a2853b679d72b548857bb7",
+        "previous_duty_dependent_root": "0xbb424430b840b9f681f0e8aeebd78632493ae284d57d97f45e7eb4d39fb1b8f9",
+        "epoch_transition": false,
+        "execution_optimistic": false
+    },
     "/eth/v1/beacon/genesis": {
         "data": {
             "genesis_time": "1606824023",
